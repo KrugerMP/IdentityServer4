@@ -50,7 +50,7 @@ namespace IdentityServer4.Extensions
             var claim = id.FindFirst(JwtClaimTypes.AuthenticationTime);
 
             if (claim == null) throw new InvalidOperationException("auth_time is missing.");
-           
+
             return long.Parse(claim.Value);
         }
 

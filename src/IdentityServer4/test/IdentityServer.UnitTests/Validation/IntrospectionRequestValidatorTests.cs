@@ -35,7 +35,8 @@ namespace IdentityServer.UnitTests.Validation
         [Trait("Category", Category)]
         public async Task valid_token_should_successfully_validate()
         {
-            var token = new Token {
+            var token = new Token
+            {
                 CreationTime = DateTime.UtcNow,
                 Issuer = "http://op",
                 ClientId = "codeclient",
@@ -47,7 +48,7 @@ namespace IdentityServer.UnitTests.Validation
                 }
             };
             var handle = await _referenceTokenStore.StoreReferenceTokenAsync(token);
-            
+
             var param = new NameValueCollection()
             {
                 { "token", handle}
@@ -66,7 +67,7 @@ namespace IdentityServer.UnitTests.Validation
         public async Task missing_token_should_error()
         {
             var param = new NameValueCollection();
-            
+
             var result = await _subject.ValidateAsync(param, null);
 
             result.IsError.Should().Be(true);

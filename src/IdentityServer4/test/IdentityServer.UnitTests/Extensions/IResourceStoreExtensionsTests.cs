@@ -96,13 +96,13 @@ namespace IdentityServer.UnitTests.Extensions
         {
             var store = new MockResourceStore()
             {
-                ApiResources = { 
+                ApiResources = {
                     new ApiResource { Name = "api1", Scopes = { "a" } },
                     new ApiResource() { Name = "api2", Scopes = { "a" } },
                 },
-                ApiScopes = { 
-                    new ApiScope("a") 
-                } 
+                ApiScopes = {
+                    new ApiScope("a")
+                }
             };
 
             var result = await store.FindResourcesByScopeAsync(new string[] { "a" });
@@ -128,8 +128,8 @@ namespace IdentityServer.UnitTests.Extensions
         {
             var store = new MockResourceStore()
             {
-                ApiResources = { 
-                    new ApiResource { 
+                ApiResources = {
+                    new ApiResource {
                         Name = "api1", Scopes = { "a", "a" }
                     }
                 },
@@ -151,8 +151,8 @@ namespace IdentityServer.UnitTests.Extensions
             public Task<IEnumerable<ApiResource>> FindApiResourcesByNameAsync(IEnumerable<string> names)
             {
                 var apis = from a in ApiResources
-                          where names.Contains(a.Name)
-                          select a;
+                           where names.Contains(a.Name)
+                           select a;
                 return Task.FromResult(apis);
             }
 

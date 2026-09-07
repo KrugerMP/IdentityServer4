@@ -231,10 +231,10 @@ namespace IdentityServer.UnitTests.Validation
             var request = new ValidatedTokenRequest();
             request.SetClient(client);
 
-            var context = new DeviceCodeValidationContext {DeviceCode = handle, Request = request};
+            var context = new DeviceCodeValidationContext { DeviceCode = handle, Request = request };
 
             await validator.ValidateAsync(context);
-            
+
             context.Result.IsError.Should().BeFalse();
         }
     }

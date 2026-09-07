@@ -25,7 +25,7 @@ namespace IdentityServer4.AspNetIdentity
         /// The claims factory.
         /// </summary>
         protected readonly IUserClaimsPrincipalFactory<TUser> ClaimsFactory;
-        
+
         /// <summary>
         /// The logger
         /// </summary>
@@ -112,7 +112,7 @@ namespace IdentityServer4.AspNetIdentity
         {
             var principal = await ClaimsFactory.CreateAsync(user);
             if (principal == null) throw new Exception("ClaimsFactory failed to create a principal");
-            
+
             return principal;
         }
 

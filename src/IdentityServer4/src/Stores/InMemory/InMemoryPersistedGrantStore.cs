@@ -42,9 +42,9 @@ namespace IdentityServer4.Stores
         public Task<IEnumerable<PersistedGrant>> GetAllAsync(PersistedGrantFilter filter)
         {
             filter.Validate();
-            
+
             var items = Filter(filter);
-            
+
             return Task.FromResult(items);
         }
 
@@ -62,7 +62,7 @@ namespace IdentityServer4.Stores
             filter.Validate();
 
             var items = Filter(filter);
-            
+
             foreach (var item in items)
             {
                 _repository.TryRemove(item.Key, out _);

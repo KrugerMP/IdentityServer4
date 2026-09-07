@@ -24,7 +24,7 @@ namespace IdentityServer.UnitTests.Validation
             var ctx = new DefaultHttpContext();
             ctx.Request.Method = "GET";
 
-            var validator = new BearerTokenUsageValidator(TestLogger.Create< BearerTokenUsageValidator>());
+            var validator = new BearerTokenUsageValidator(TestLogger.Create<BearerTokenUsageValidator>());
             var result = await validator.ValidateAsync(ctx);
 
             result.TokenFound.Should().BeFalse();

@@ -23,7 +23,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
 
         public DeviceFlowStoreTests(DatabaseProviderFixture<PersistedGrantDbContext> fixture) : base(fixture)
         {
-            foreach (var options in TestDatabaseProviders.SelectMany(x => x.Select(y => (DbContextOptions<PersistedGrantDbContext>)y)).ToList())
+            foreach (var options in ExpandProviders(TestDatabaseProviders))
             {
                 using (var context = new PersistedGrantDbContext(options, StoreOptions))
                     context.Database.EnsureCreated();
@@ -213,9 +213,9 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
                 var store = new DeviceFlowStore(context, new PersistentGrantSerializer(), FakeLogger<DeviceFlowStore>.Create());
                 code = await store.FindByUserCodeAsync(testUserCode);
             }
-            
-            code.Should().BeEquivalentTo(expectedDeviceCodeData, 
-                assertionOptions => assertionOptions.Excluding(x=> x.Subject));
+
+            code.Should().BeEquivalentTo(expectedDeviceCodeData,
+                assertionOptions => assertionOptions.Excluding(x => x.Subject));
 
             code.Subject.Claims.FirstOrDefault(x => x.Type == JwtClaimTypes.Subject && x.Value == expectedSubject).Should().NotBeNull();
         }
@@ -297,7 +297,7 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
             var unauthorizedDeviceCode = new DeviceCode
             {
                 ClientId = "device_flow",
-                RequestedScopes = new[] {"openid", "api1"},
+                RequestedScopes = new[] { "openid", "api1" },
                 CreationTime = new DateTime(2018, 10, 19, 16, 14, 29),
                 Lifetime = 300,
                 IsOpenId = true
@@ -381,13 +381,13 @@ namespace IdentityServer4.EntityFramework.IntegrationTests.Stores
                 });
                 context.SaveChanges();
             }
-            
+
             using (var context = new PersistedGrantDbContext(options, StoreOptions))
             {
                 var store = new DeviceFlowStore(context, new PersistentGrantSerializer(), FakeLogger<DeviceFlowStore>.Create());
                 await store.RemoveByDeviceCodeAsync(testDeviceCode);
             }
-            
+
             using (var context = new PersistedGrantDbContext(options, StoreOptions))
             {
                 context.DeviceFlowCodes.FirstOrDefault(x => x.UserCode == testUserCode).Should().BeNull();

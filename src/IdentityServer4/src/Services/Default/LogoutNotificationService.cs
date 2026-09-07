@@ -28,7 +28,7 @@ namespace IdentityServer4.Services
         /// </summary>
         public LogoutNotificationService(
             IClientStore clientStore,
-            IHttpContextAccessor httpContextAccessor, 
+            IHttpContextAccessor httpContextAccessor,
             ILogger<LogoutNotificationService> logger)
         {
             _clientStore = clientStore;

@@ -33,7 +33,7 @@ namespace IdentityServer4.Events
 
                 if (request.Subject != null && request.Subject.Identity.IsAuthenticated)
                 {
-                    SubjectId = request.Subject?.GetSubjectId();
+                    SubjectId = request.Subject.GetSubjectId();
                 }
             }
 

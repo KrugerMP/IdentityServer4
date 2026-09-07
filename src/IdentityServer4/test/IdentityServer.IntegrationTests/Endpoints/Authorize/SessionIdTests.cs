@@ -15,8 +15,6 @@ namespace IdentityServer.IntegrationTests.Endpoints.Authorize
 {
     public class SessionIdTests
     {
-        private const string Category = "SessionIdTests";
-
         private IdentityServerPipeline _mockPipeline = new IdentityServerPipeline();
 
         public SessionIdTests()

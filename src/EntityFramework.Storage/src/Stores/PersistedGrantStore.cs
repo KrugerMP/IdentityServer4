@@ -91,7 +91,7 @@ namespace IdentityServer4.EntityFramework.Stores
 
             var persistedGrants = await Filter(Context.PersistedGrants.AsQueryable(), filter).ToArrayAsync();
             persistedGrants = Filter(persistedGrants.AsQueryable(), filter).ToArray();
-            
+
             var model = persistedGrants.Select(x => x.ToModel());
 
             Logger.LogDebug("{persistedGrantCount} persisted grants found for {@filter}", persistedGrants.Length, filter);
@@ -104,7 +104,7 @@ namespace IdentityServer4.EntityFramework.Stores
         {
             var persistedGrant = (await Context.PersistedGrants.Where(x => x.Key == key).ToArrayAsync())
                 .SingleOrDefault(x => x.Key == key);
-            if (persistedGrant!= null)
+            if (persistedGrant != null)
             {
                 Logger.LogDebug("removing {persistedGrantKey} persisted grant from database", key);
 
@@ -114,7 +114,7 @@ namespace IdentityServer4.EntityFramework.Stores
                 {
                     await Context.SaveChangesAsync();
                 }
-                catch(DbUpdateConcurrencyException ex)
+                catch (DbUpdateConcurrencyException ex)
                 {
                     Logger.LogInformation("exception removing {persistedGrantKey} persisted grant from database: {error}", key, ex.Message);
                 }

@@ -53,7 +53,7 @@ namespace IdentityServer.IntegrationTests.Pipeline
                 new IdentityResources.Profile(),
                 new IdentityResources.Email()
             });
-            
+
             _mockPipeline.Initialize("/subpath");
         }
 

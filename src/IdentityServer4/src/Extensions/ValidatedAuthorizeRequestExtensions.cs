@@ -100,7 +100,7 @@ namespace IdentityServer4.Validation
         {
             if (request == null) return null;
             if (!request.IsOpenIdRequest) return null;
-            
+
             if (request.SessionId == null) return null;
 
             if (request.ClientId.IsMissing()) return null;

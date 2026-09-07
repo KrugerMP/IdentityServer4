@@ -164,7 +164,7 @@ namespace IdentityServer.IntegrationTests.Clients
             var refreshResponse = await _client.RequestRefreshTokenAsync(new RefreshTokenRequest
             {
                 Address = TokenEndpoint,
-                
+
                 ClientId = "client.custom",
                 ClientSecret = "secret",
 

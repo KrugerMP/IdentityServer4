@@ -23,13 +23,11 @@ namespace IdentityServer.UnitTests.Validation.Secrets
         private ISecretValidator _hashedSecretValidator = new HashedSharedSecretValidator(new Logger<HashedSharedSecretValidator>(new LoggerFactory()));
         private IClientStore _clients = new InMemoryClientStore(ClientValidationTestClients.Get());
         private SecretValidator _validator;
-        private IdentityServerOptions _options = new IdentityServerOptions();
-
         public SecretValidation()
         {
             _validator = new SecretValidator(
                 new StubClock(),
-                new[] { _hashedSecretValidator }, 
+                new[] { _hashedSecretValidator },
                 new Logger<SecretValidator>(new LoggerFactory()));
         }
 
@@ -168,7 +166,7 @@ namespace IdentityServer.UnitTests.Validation.Secrets
                 Id = clientId,
                 Type = IdentityServerConstants.ParsedSecretTypes.SharedSecret
             };
-            
+
             var result = await _validator.ValidateAsync(client.ClientSecrets, secret);
             result.Success.Should().BeFalse();
         }

@@ -32,7 +32,7 @@ namespace IdentityServer4.Events
             {
                 Token = Obfuscate(result.Token);
             }
-            
+
             if (!result.Claims.IsNullOrEmpty())
             {
                 ClaimTypes = result.Claims.Select(c => c.Type).Distinct();

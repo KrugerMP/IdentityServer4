@@ -15,8 +15,6 @@ namespace IdentityServer.IntegrationTests.Extensibility
 {
     public class CustomProfileServiceTests
     {
-        private const string Category = "Authorize endpoint";
-
         private IdentityServerPipeline _mockPipeline = new IdentityServerPipeline();
 
         public CustomProfileServiceTests()

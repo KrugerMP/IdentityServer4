@@ -37,7 +37,7 @@ namespace IdentityServer4
             var claims = new HashSet<Claim>(new ClaimComparer());
             var context = tools.ContextAccessor.HttpContext;
             var options = context.RequestServices.GetRequiredService<IdentityServerOptions>();
-            
+
             if (additionalClaims != null)
             {
                 foreach (var claim in additionalClaims)
@@ -60,7 +60,7 @@ namespace IdentityServer4
             {
                 claims.Add(new Claim(JwtClaimTypes.Audience, string.Format(IdentityServerConstants.AccessTokenAudience, tools.ContextAccessor.HttpContext.GetIdentityServerIssuerUri().EnsureTrailingSlash())));
             }
-            
+
             if (!audiences.IsNullOrEmpty())
             {
                 foreach (var audience in audiences)

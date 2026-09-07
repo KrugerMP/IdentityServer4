@@ -20,7 +20,7 @@ namespace IdentityServer4.Validation
         /// The claims.
         /// </value>
         public IEnumerable<Claim> Claims { get; set; }
-        
+
         /// <summary>
         /// Gets or sets the JWT.
         /// </summary>

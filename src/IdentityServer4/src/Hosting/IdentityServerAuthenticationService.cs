@@ -44,7 +44,7 @@ namespace IdentityServer4.Hosting
             ILogger<IdentityServerAuthenticationService> logger)
         {
             _inner = decorator.Instance;
-            
+
             _schemes = schemes;
             _clock = clock;
             _session = session;

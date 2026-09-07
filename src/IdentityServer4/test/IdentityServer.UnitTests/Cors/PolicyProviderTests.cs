@@ -37,7 +37,7 @@ namespace IdentityServer.UnitTests.Cors
         {
             _options = new IdentityServerOptions();
             _options.Cors.CorsPaths.Clear();
-            foreach(var path in _allowedPaths)
+            foreach (var path in _allowedPaths)
             {
                 _options.Cors.CorsPaths.Add(new PathString(path));
             }

@@ -261,7 +261,9 @@ namespace IdentityServer4.Validation
             }
             else
             {
+#pragma warning disable CA5404 // Intentional: access tokens may omit audience; typ is validated below instead
                 parameters.ValidateAudience = false;
+#pragma warning restore CA5404
             }
 
             try
@@ -286,7 +288,7 @@ namespace IdentityServer4.Validation
 
                     }
                 }
-                
+
                 // if access token contains an ID, log it
                 var jwtId = id.FindFirst(JwtClaimTypes.JwtId);
                 if (jwtId != null)
@@ -307,7 +309,7 @@ namespace IdentityServer4.Validation
                 }
 
                 var claims = id.Claims.ToList();
-                
+
                 // check the scope format (array vs space delimited string)
                 var scopes = claims.Where(c => c.Type == JwtClaimTypes.Scope).ToArray();
                 if (scopes.Any())
@@ -317,7 +319,7 @@ namespace IdentityServer4.Validation
                         if (scope.Value.Contains(" "))
                         {
                             claims.Remove(scope);
-                            
+
                             var values = scope.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
                             foreach (var value in values)
                             {

@@ -50,8 +50,19 @@ namespace IdentityServer4.EntityFramework.IntegrationTests
 
         protected IntegrationTest(DatabaseProviderFixture<TDbContext> fixture)
         {
-            fixture.Options = TestDatabaseProviders.SelectMany(x => x.Select(y => (DbContextOptions<TDbContext>)y)).ToList();
+            fixture.Options = ExpandProviders(TestDatabaseProviders);
             fixture.StoreOptions = StoreOptions;
         }
+        protected static System.Collections.Generic.List<DbContextOptions<TDbContext>> ExpandProviders(TheoryData<DbContextOptions<TDbContext>> providers)
+        {
+            var list = new System.Collections.Generic.List<DbContextOptions<TDbContext>>();
+            foreach (DbContextOptions<TDbContext> options in providers)
+            {
+                list.Add(options);
+            }
+            return list;
+        }
+
+
     }
 }

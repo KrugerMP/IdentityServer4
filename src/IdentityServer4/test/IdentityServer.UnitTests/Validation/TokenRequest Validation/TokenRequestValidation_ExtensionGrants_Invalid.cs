@@ -94,7 +94,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
             };
 
             var result = await validator.ValidateRequestAsync(
-                parameters, 
+                parameters,
                 client.ToValidationResult());
 
             result.IsError.Should().BeTrue();

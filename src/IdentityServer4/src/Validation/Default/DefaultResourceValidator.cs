@@ -41,7 +41,7 @@ namespace IdentityServer4.Validation
             var parsedScopesResult = _scopeParser.ParseScopeValues(request.Scopes);
 
             var result = new ResourceValidationResult();
-            
+
             if (!parsedScopesResult.Succeeded)
             {
                 foreach (var invalidScope in parsedScopesResult.Errors)
@@ -81,9 +81,9 @@ namespace IdentityServer4.Validation
         /// <param name="result"></param>
         /// <returns></returns>
         protected virtual async Task ValidateScopeAsync(
-            Client client, 
-            Resources resourcesFromStore, 
-            ParsedScopeValue requestedScope, 
+            Client client,
+            Resources resourcesFromStore,
+            ParsedScopeValue requestedScope,
             ResourceValidationResult result)
         {
             if (requestedScope.ParsedName == IdentityServerConstants.StandardScopes.OfflineAccess)

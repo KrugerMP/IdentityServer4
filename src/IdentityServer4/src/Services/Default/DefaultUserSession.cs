@@ -58,7 +58,7 @@ namespace IdentityServer4.Services
         /// The name of the check session cookie.
         /// </value>
         protected string CheckSessionCookieName => Options.Authentication.CheckSessionCookieName;
-        
+
         /// <summary>
         /// Gets the domain of the check session cookie.
         /// </summary>

@@ -76,7 +76,7 @@ namespace IdentityServer.IntegrationTests.Clients
             payload.Should().Contain("client_id", "client");
             payload.Keys.Should().Contain("jti");
             payload.Keys.Should().Contain("iat");
-            
+
             payload["aud"].Should().Be("api");
 
             var scopes = payload["scope"] as JArray;
@@ -175,7 +175,7 @@ namespace IdentityServer.IntegrationTests.Clients
             payload.Should().Contain("client_id", "client");
             payload.Keys.Should().Contain("jti");
             payload.Keys.Should().Contain("iat");
-            
+
             payload["aud"].Should().Be("api");
 
             var scopes = payload["scope"] as JArray;
@@ -286,7 +286,7 @@ namespace IdentityServer.IntegrationTests.Clients
             response.RefreshToken.Should().BeNull();
 
             var payload = GetPayload(response);
-            
+
             payload.Should().Contain("iss", "https://idsvr4");
             payload.Should().Contain("client_id", "client.no_secret");
 

@@ -29,7 +29,7 @@ namespace IdentityServer4.Validation
         /// <param name="profile">The profile service</param>
         /// <param name="logger">The logger.</param>
         public UserInfoRequestValidator(
-            ITokenValidator tokenValidator, 
+            ITokenValidator tokenValidator,
             IProfileService profile,
             ILogger<UserInfoRequestValidator> logger)
         {

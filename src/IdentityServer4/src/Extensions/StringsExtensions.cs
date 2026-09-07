@@ -239,7 +239,7 @@ namespace IdentityServer4.Extensions
                 }
             }
 
-            return new NameValueCollection();           
+            return new NameValueCollection();
         }
 
         public static string GetOrigin(this string url)
@@ -264,7 +264,7 @@ namespace IdentityServer4.Extensions
 
             return null;
         }
-        
+
         public static string Obfuscate(this string value)
         {
             var last4Chars = "****";

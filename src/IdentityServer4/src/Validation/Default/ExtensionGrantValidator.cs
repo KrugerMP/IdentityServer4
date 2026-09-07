@@ -70,7 +70,7 @@ namespace IdentityServer4.Validation
                 {
                     Request = request
                 };
-            
+
                 await validator.ValidateAsync(context);
                 return context.Result;
             }

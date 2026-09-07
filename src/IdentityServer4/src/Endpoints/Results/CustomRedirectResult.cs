@@ -44,7 +44,7 @@ namespace IdentityServer4.Endpoints.Results
         internal CustomRedirectResult(
             ValidatedAuthorizeRequest request,
             string url,
-            IdentityServerOptions options) 
+            IdentityServerOptions options)
             : this(request, url)
         {
             _options = options;

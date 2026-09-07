@@ -25,7 +25,7 @@ namespace IdentityServer4.Models
             Subject = subject;
             Client = client;
             Caller = caller;
-            
+
             IsActive = true;
         }
 

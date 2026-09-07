@@ -15,8 +15,6 @@ namespace IdentityServer.UnitTests.Endpoints.EndSession
 {
     public class EndSessionCallbackResultTests
     {
-        private const string Category = "End Session Callback Result";
-
         private readonly EndSessionCallbackValidationResult _validationResult;
         private readonly IdentityServerOptions _options;
         private readonly EndSessionCallbackResult _subject;

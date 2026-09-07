@@ -39,6 +39,6 @@ namespace IdentityServer.IntegrationTests.Clients.Setup
             return Task.CompletedTask;
         }
 
-        public string GrantType =>  "custom";
+        public string GrantType => "custom";
     }
 }

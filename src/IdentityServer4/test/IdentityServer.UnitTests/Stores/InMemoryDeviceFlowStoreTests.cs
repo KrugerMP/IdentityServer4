@@ -26,7 +26,7 @@ namespace IdentityServer.UnitTests.Stores
                 IsAuthorized = false,
                 IsOpenId = true,
                 Subject = null,
-                RequestedScopes = new[] {"scope1", "scope2"}
+                RequestedScopes = new[] { "scope1", "scope2" }
             };
 
             await _store.StoreDeviceAuthorizationAsync(deviceCode, userCode, data);
@@ -54,7 +54,7 @@ namespace IdentityServer.UnitTests.Stores
                 IsAuthorized = false,
                 IsOpenId = true,
                 Subject = null,
-                RequestedScopes = new[] {"scope1", "scope2"}
+                RequestedScopes = new[] { "scope1", "scope2" }
             };
 
             await _store.StoreDeviceAuthorizationAsync(deviceCode, userCode, data);
@@ -82,7 +82,7 @@ namespace IdentityServer.UnitTests.Stores
                 IsAuthorized = false,
                 IsOpenId = true,
                 Subject = null,
-                RequestedScopes = new[] {"scope1", "scope2"}
+                RequestedScopes = new[] { "scope1", "scope2" }
             };
 
             await _store.StoreDeviceAuthorizationAsync(deviceCode, userCode, initialData);
@@ -94,8 +94,8 @@ namespace IdentityServer.UnitTests.Stores
                 Lifetime = initialData.Lifetime + 600,
                 IsAuthorized = !initialData.IsAuthorized,
                 IsOpenId = !initialData.IsOpenId,
-                Subject = new ClaimsPrincipal(new ClaimsIdentity(new List<Claim> {new Claim("sub", "123")})),
-                RequestedScopes = new[] {"api1", "api2"}
+                Subject = new ClaimsPrincipal(new ClaimsIdentity(new List<Claim> { new Claim("sub", "123") })),
+                RequestedScopes = new[] { "api1", "api2" }
             };
 
             await _store.UpdateByUserCodeAsync(userCode, updatedData);

@@ -19,10 +19,12 @@ namespace SqlServer
             var cn = Configuration.GetConnectionString("db");
 
             services.AddIdentityServer()
-                .AddConfigurationStore(options => {
+                .AddConfigurationStore(options =>
+                {
                     options.ConfigureDbContext = b => b.UseSqlServer(cn);
                 })
-                .AddOperationalStore(options => {
+                .AddOperationalStore(options =>
+                {
                     options.ConfigureDbContext = b => b.UseSqlServer(cn);
                 });
         }

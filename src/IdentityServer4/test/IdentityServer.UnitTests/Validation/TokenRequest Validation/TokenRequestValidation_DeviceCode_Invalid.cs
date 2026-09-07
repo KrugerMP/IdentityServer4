@@ -23,17 +23,6 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
         private readonly IClientStore _clients = Factory.CreateClientStore();
 
-        private readonly DeviceCode deviceCode = new DeviceCode
-        {
-            ClientId = "device_flow",
-            IsAuthorized = true,
-            Subject = new IdentityServerUser("bob").CreatePrincipal(),
-            IsOpenId = true,
-            Lifetime = 300,
-            CreationTime = DateTime.UtcNow,
-            AuthorizedScopes = new[] {"openid", "profile", "resource"}
-        };
-
         [Fact]
         [Trait("Category", Category)]
         public async Task Missing_DeviceCode()
@@ -51,7 +40,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.TokenErrors.InvalidRequest);
         }
-        
+
         [Fact]
         [Trait("Category", Category)]
         public async Task DeviceCode_Too_Long()
@@ -59,7 +48,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
             var client = await _clients.FindClientByIdAsync("device_flow");
 
             var longCode = "x".Repeat(new IdentityServerOptions().InputLengthRestrictions.AuthorizationCode + 1);
-            
+
             var validator = Factory.CreateTokenRequestValidator();
 
             var parameters = new NameValueCollection
