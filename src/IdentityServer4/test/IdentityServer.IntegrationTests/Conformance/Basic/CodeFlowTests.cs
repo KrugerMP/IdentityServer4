@@ -19,7 +19,7 @@ using Xunit;
 
 namespace IdentityServer.IntegrationTests.Conformance.Basic
 {
-    public class CodeFlowTests 
+    public class CodeFlowTests
     {
         private const string Category = "Conformance.Basic.CodeFlowTests";
 
@@ -107,7 +107,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Basic
             tokenResult.IdentityToken.Should().NotBeNull();
 
             var token = new JwtSecurityToken(tokenResult.IdentityToken);
-            
+
             var s_hash = token.Claims.FirstOrDefault(c => c.Type == "s_hash");
             s_hash.Should().BeNull();
         }
@@ -156,7 +156,7 @@ namespace IdentityServer.IntegrationTests.Conformance.Basic
             tokenResult.IdentityToken.Should().NotBeNull();
 
             var token = new JwtSecurityToken(tokenResult.IdentityToken);
-            
+
             var s_hash = token.Claims.FirstOrDefault(c => c.Type == "s_hash");
             s_hash.Should().NotBeNull();
             s_hash.Value.Should().Be(CryptoHelper.CreateHashClaimValue("state", "RS256"));

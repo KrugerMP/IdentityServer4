@@ -38,7 +38,7 @@ namespace IdentityServer.UnitTests.Stores
 
             act = () => new InMemoryResourcesStore(null, apiResources, null);
             act.Should().Throw<ArgumentException>();
-            
+
             act = () => new InMemoryResourcesStore(null, null, scopes);
             act.Should().Throw<ArgumentException>();
         }
@@ -66,7 +66,7 @@ namespace IdentityServer.UnitTests.Stores
                 new ApiScope { Name = "B" },
                 new ApiScope { Name = "C" },
             };
-            
+
             new InMemoryResourcesStore(identityResources, null, null);
             new InMemoryResourcesStore(null, apiResources, null);
             new InMemoryResourcesStore(null, null, apiScopes);

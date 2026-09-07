@@ -181,7 +181,7 @@ namespace IdentityServer4.Validation
         /// The request object
         /// </value>
         public string RequestObject { get; set; }
-        
+
         /// <summary>
         /// Gets a value indicating whether an access token was requested.
         /// </summary>

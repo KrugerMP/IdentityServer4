@@ -40,7 +40,7 @@ namespace IdentityServer4.Services
                 }
             }
 
-            return null;            
+            return null;
         }
 
         /// <summary>

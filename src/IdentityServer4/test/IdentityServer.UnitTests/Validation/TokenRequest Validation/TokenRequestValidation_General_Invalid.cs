@@ -91,7 +91,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
             var codeStore = Factory.CreateAuthorizationCodeStore();
 
             var validator = Factory.CreateTokenRequestValidator(
-                authorizationCodeStore:codeStore);
+                authorizationCodeStore: codeStore);
 
             var parameters = new NameValueCollection();
             parameters.Add(OidcConstants.TokenRequest.GrantType, "client_credentials");

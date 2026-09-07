@@ -25,7 +25,7 @@ namespace IdentityServer4.Hosting
         public async Task Invoke(HttpContext context)
         {
             var request = context.Request;
-            
+
             context.SetIdentityServerBasePath(request.PathBase.Value.RemoveTrailingSlash());
 
             await _next(context);

@@ -35,7 +35,7 @@ namespace IdentityServer4.Endpoints.Results
                 expires_in = Response.AccessTokenLifetime,
                 token_type = OidcConstants.TokenResponse.BearerTokenType,
                 scope = Response.Scope,
-                
+
                 Custom = Response.Custom
             };
 

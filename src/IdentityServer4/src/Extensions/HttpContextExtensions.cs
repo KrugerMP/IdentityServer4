@@ -49,7 +49,7 @@ namespace IdentityServer4.Extensions
         {
             var options = context.RequestServices.GetRequiredService<IdentityServerOptions>();
             var request = context.Request;
-            
+
             if (options.MutualTls.Enabled && options.MutualTls.DomainName.IsPresent())
             {
                 if (!options.MutualTls.DomainName.Contains("."))
@@ -61,7 +61,7 @@ namespace IdentityServer4.Extensions
                     }
                 }
             }
-            
+
             return request.Scheme + "://" + request.Host.Value;
         }
 

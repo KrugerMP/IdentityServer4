@@ -35,10 +35,10 @@ namespace IdentityServer.UnitTests.Services.Default
 
             _user = new IdentityServerUser("123").CreatePrincipal();
             _subject = new DefaultUserSession(
-                _mockHttpContext, 
+                _mockHttpContext,
                 _mockAuthenticationHandlerProvider,
                 _options,
-                new StubClock(), 
+                new StubClock(),
                 TestLogger.Create<DefaultUserSession>());
         }
 

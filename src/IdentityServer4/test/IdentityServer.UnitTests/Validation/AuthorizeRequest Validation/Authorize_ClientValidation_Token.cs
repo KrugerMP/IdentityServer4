@@ -16,9 +16,6 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
     public class Authorize_ClientValidation_Token
     {
         private const string Category = "AuthorizeRequest Client Validation - Token";
-
-        private IdentityServerOptions _options = TestIdentityServerOptions.Create();
-
         [Fact]
         [Trait("Category", Category)]
         public async Task Mixed_Token_Request_Without_OpenId_Scope()
@@ -31,7 +28,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidScope);
         }

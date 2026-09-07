@@ -72,7 +72,7 @@ namespace Microsoft.Extensions.DependencyInjection
 
             return builder;
         }
-        
+
         /// <summary>
         /// Adds the in memory API resources.
         /// </summary>
@@ -128,8 +128,8 @@ namespace Microsoft.Extensions.DependencyInjection
             builder.AddClientStore<InMemoryClientStore>();
 
             var existingCors = builder.Services.Where(x => x.ServiceType == typeof(ICorsPolicyService)).LastOrDefault();
-            if (existingCors != null && 
-                existingCors.ImplementationType == typeof(DefaultCorsPolicyService) && 
+            if (existingCors != null &&
+                existingCors.ImplementationType == typeof(DefaultCorsPolicyService) &&
                 existingCors.Lifetime == ServiceLifetime.Transient)
             {
                 // if our default is registered, then overwrite with the InMemoryCorsPolicyService

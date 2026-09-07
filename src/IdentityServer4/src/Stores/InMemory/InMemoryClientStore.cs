@@ -44,7 +44,7 @@ namespace IdentityServer4.Stores
                 from client in _clients
                 where client.ClientId == clientId
                 select client;
-            
+
             return Task.FromResult(query.SingleOrDefault());
         }
     }

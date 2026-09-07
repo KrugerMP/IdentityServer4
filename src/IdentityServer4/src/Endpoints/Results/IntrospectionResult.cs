@@ -43,7 +43,7 @@ namespace IdentityServer4.Endpoints.Results
         public Task ExecuteAsync(HttpContext context)
         {
             context.Response.SetNoCache();
-            
+
             return context.Response.WriteJsonAsync(Entries);
         }
     }

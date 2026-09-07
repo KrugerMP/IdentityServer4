@@ -16,7 +16,7 @@ using Xunit;
 
 namespace IdentityServer.IntegrationTests.Conformance.Basic
 {
-    public class ClientAuthenticationTests 
+    public class ClientAuthenticationTests
     {
         private const string Category = "Conformance.Basic.ClientAuthenticationTests";
 

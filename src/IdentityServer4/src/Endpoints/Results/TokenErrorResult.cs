@@ -33,7 +33,7 @@ namespace IdentityServer4.Endpoints.Results
             {
                 error = Response.Error,
                 error_description = Response.ErrorDescription,
-                
+
                 custom = Response.Custom
             };
 
@@ -47,6 +47,6 @@ namespace IdentityServer4.Endpoints.Results
 
             [JsonExtensionData]
             public Dictionary<string, object> custom { get; set; }
-        }    
+        }
     }
 }

@@ -26,7 +26,7 @@ namespace IdentityServer.UnitTests.Common
             where T : class
         {
             _events.ContainsKey(typeof(T)).Should().BeTrue();
-            return (T)_events.Where(x => x.Key == typeof(T)).Select(x=>x.Value).First();
+            return (T)_events.Where(x => x.Key == typeof(T)).Select(x => x.Value).First();
         }
 
         public bool CanRaiseEventType(EventTypes evtType)

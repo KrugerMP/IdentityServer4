@@ -6,6 +6,7 @@ using FluentAssertions;
 using IdentityServer4.Validation;
 using Xunit;
 
+#pragma warning disable CA1508 // These equality checks are the subject under test
 namespace IdentityServer.UnitTests.Validation
 {
     /// <summary>
@@ -191,3 +192,4 @@ namespace IdentityServer.UnitTests.Validation
         }
     }
 }
+#pragma warning restore CA1508

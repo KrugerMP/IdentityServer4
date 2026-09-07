@@ -37,5 +37,5 @@ namespace IdentityServer4.Endpoints
 
             return Task.FromResult(result);
         }
-   }
+    }
 }

@@ -48,7 +48,6 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
 
     public class AuthorizeInteractionResponseGeneratorTests_Custom
     {
-        private IdentityServerOptions _options = new IdentityServerOptions();
         private CustomAuthorizeInteractionResponseGenerator _subject;
         private MockConsentService _mockConsentService = new MockConsentService();
         private StubClock _clock = new StubClock();

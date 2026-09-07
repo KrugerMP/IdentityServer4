@@ -1,3 +1,4 @@
+using System.Text.Json;
 // Copyright (c) Brock Allen & Dominick Baier. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See LICENSE in the project root for license information.
 
@@ -45,7 +46,7 @@ namespace IdentityServer.IntegrationTests.Clients
             });
 
             var fields = GetFields(response);
-            fields.Should().Contain("custom", "custom");
+            fields["custom"].GetString().Should().Be("custom");
         }
 
         [Fact]
@@ -64,7 +65,7 @@ namespace IdentityServer.IntegrationTests.Clients
             });
 
             var fields = GetFields(response);
-            fields.Should().Contain("custom", "custom");
+            fields["custom"].GetString().Should().Be("custom");
         }
 
         [Fact]
@@ -92,7 +93,7 @@ namespace IdentityServer.IntegrationTests.Clients
             });
 
             var fields = GetFields(response);
-            fields.Should().Contain("custom", "custom");
+            fields["custom"].GetString().Should().Be("custom");
         }
 
         [Fact]
@@ -114,12 +115,17 @@ namespace IdentityServer.IntegrationTests.Clients
             });
 
             var fields = GetFields(response);
-            fields.Should().Contain("custom", "custom");
+            fields["custom"].GetString().Should().Be("custom");
         }
 
-        private Dictionary<string, object> GetFields(TokenResponse response)
+        private Dictionary<string, System.Text.Json.JsonElement> GetFields(TokenResponse response)
         {
-            return response.Json.ToObject<Dictionary<string, object>>();
+            var dict = new Dictionary<string, JsonElement>();
+            foreach (var prop in response.Json.Value.EnumerateObject())
+            {
+                dict[prop.Name] = prop.Value;
+            }
+            return dict;
         }
     }
 }

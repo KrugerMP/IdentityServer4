@@ -45,7 +45,7 @@ namespace IdentityServer.UnitTests.Validation
             var client = new Client();
             client.AllowedGrantTypes = new[] { "custom" };
         }
-        
+
         [Theory]
         [Trait("Category", Category)]
         [InlineData(GrantType.Implicit, GrantType.Hybrid)]
@@ -57,7 +57,7 @@ namespace IdentityServer.UnitTests.Validation
 
             Action act = () => client.AllowedGrantTypes = new[] { type1, type2 };
 
-            act.Should().Throw<InvalidOperationException>();            
+            act.Should().Throw<InvalidOperationException>();
         }
 
         [Theory]

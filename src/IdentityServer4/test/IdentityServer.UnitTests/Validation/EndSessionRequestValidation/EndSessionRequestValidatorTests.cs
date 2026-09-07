@@ -69,7 +69,7 @@ namespace IdentityServer.UnitTests.Validation.EndSessionRequestValidation
             {
                 IsError = false,
                 Claims = new Claim[] { new Claim("sub", _user.GetSubjectId()) },
-                Client = new Client() { ClientId = "client"}
+                Client = new Client() { ClientId = "client" }
             };
             _stubRedirectUriValidator.IsPostLogoutRedirectUriValid = true;
 
@@ -148,7 +148,7 @@ namespace IdentityServer.UnitTests.Validation.EndSessionRequestValidation
 
             result.ValidatedRequest.Client.ClientId.Should().Be("client");
             result.ValidatedRequest.Subject.GetSubjectId().Should().Be(_user.GetSubjectId());
-            
+
             result.ValidatedRequest.State.Should().BeNull();
             result.ValidatedRequest.PostLogOutUri.Should().BeNull();
         }

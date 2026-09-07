@@ -32,8 +32,8 @@ namespace IdentityServer.UnitTests.Services.Default
         public DefaultPersistedGrantServiceTests()
         {
             _subject = new DefaultPersistedGrantService(
-                _store, 
-                new PersistentGrantSerializer(), 
+                _store,
+                new PersistentGrantSerializer(),
                 TestLogger.Create<DefaultPersistedGrantService>());
             _codes = new DefaultAuthorizationCodeStore(_store,
                 new PersistentGrantSerializer(),
@@ -697,7 +697,7 @@ namespace IdentityServer.UnitTests.Services.Default
                     },
                     Version = 1
                 });
-                await _subject.RemoveAllGrantsAsync("123", sessionId:"session1");
+                await _subject.RemoveAllGrantsAsync("123", sessionId: "session1");
 
                 (await _refreshTokens.GetRefreshTokenAsync(handle1)).Should().BeNull();
                 (await _refreshTokens.GetRefreshTokenAsync(handle2)).Should().BeNull();

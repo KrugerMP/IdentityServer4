@@ -20,7 +20,6 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
     public class AuthorizeInteractionResponseGeneratorTests_Consent
     {
         private IdentityServer4.ResponseHandling.AuthorizeInteractionResponseGenerator _subject;
-        private IdentityServerOptions _options = new IdentityServerOptions();
         private MockConsentService _mockConsent = new MockConsentService();
         private MockProfileService _fakeUserService = new MockProfileService();
 
@@ -114,7 +113,7 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
             act.Should().Throw<ArgumentNullException>()
                 .And.ParamName.Should().Be("request");
         }
-        
+
         [Fact]
         public async Task ProcessConsentAsync_AllowsNullConsent()
         {
@@ -191,7 +190,7 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.ConsentRequired);
             AssertUpdateConsentNotCalled();
         }
-        
+
         [Fact]
         public async Task ProcessConsentAsync_PromptModeIsConsent_NoPriorConsent_ReturnsConsentResult()
         {
@@ -245,7 +244,7 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
             var consent = new ConsentResponse
             {
                 RememberConsent = false,
-                ScopesValuesConsented = new string[] {}
+                ScopesValuesConsented = new string[] { }
             };
             var result = await _subject.ProcessConsentAsync(request, consent);
             request.WasConsentShown.Should().BeTrue();
@@ -269,7 +268,7 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
             var consent = new ConsentResponse
             {
                 RememberConsent = false,
-                ScopesValuesConsented = new string[] {}
+                ScopesValuesConsented = new string[] { }
             };
             var result = await _subject.ProcessConsentAsync(request, consent);
             request.WasConsentShown.Should().BeTrue();
@@ -282,7 +281,7 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
         public async Task ProcessConsentAsync_NoPromptMode_ConsentServiceRequiresConsent_ConsentGrantedButMissingRequiredScopes_ReturnsErrorResult()
         {
             RequiresConsent(true);
-            var client = new Client {};
+            var client = new Client { };
             var request = new ValidatedAuthorizeRequest()
             {
                 ResponseMode = OidcConstants.ResponseModes.Fragment,
@@ -314,7 +313,8 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
                 ResponseMode = OidcConstants.ResponseModes.Fragment,
                 State = "12345",
                 RedirectUri = "https://client.com/callback",
-                Client = new Client {
+                Client = new Client
+                {
                     AllowRememberConsent = false
                 },
                 RequestedScopes = new List<string> { "openid", "read", "write" },
@@ -334,7 +334,7 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
             result.IsConsent.Should().BeFalse();
             AssertUpdateConsentNotCalled();
         }
-        
+
         [Fact]
         public async Task ProcessConsentAsync_PromptModeConsent_ConsentGranted_ScopesSelected_ReturnsConsentResult()
         {
@@ -344,7 +344,8 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
                 ResponseMode = OidcConstants.ResponseModes.Fragment,
                 State = "12345",
                 RedirectUri = "https://client.com/callback",
-                Client = new Client {
+                Client = new Client
+                {
                     AllowRememberConsent = false
                 },
                 RequestedScopes = new List<string> { "openid", "read", "write" },

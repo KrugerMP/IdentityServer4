@@ -75,7 +75,7 @@ namespace IdentityServer4.Validation
         /// The session identifier.
         /// </value>
         public string SessionId { get; set; }
-        
+
         /// <summary>
         /// Gets or sets the identity server options.
         /// </summary>

@@ -119,7 +119,7 @@ namespace IdentityServer.UnitTests.Validation.TokenRequest_Validation
 
             var verifier = "x".Repeat(lengths.CodeVerifierMinLength);
             var challenge = VerifierToSha256CodeChallenge(verifier);
-            
+
             var code = new AuthorizationCode
             {
                 CreationTime = DateTime.UtcNow,

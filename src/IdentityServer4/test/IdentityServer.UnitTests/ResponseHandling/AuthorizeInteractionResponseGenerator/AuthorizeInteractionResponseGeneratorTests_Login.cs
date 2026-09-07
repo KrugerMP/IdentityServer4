@@ -19,7 +19,6 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
 {
     public class AuthorizeInteractionResponseGeneratorTests_Login
     {
-        private IdentityServerOptions _options = new IdentityServerOptions();
         private IdentityServer4.ResponseHandling.AuthorizeInteractionResponseGenerator _subject;
         private MockConsentService _mockConsentService = new MockConsentService();
         private StubClock _clock = new StubClock();
@@ -72,12 +71,13 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
             var request = new ValidatedAuthorizeRequest
             {
                 ClientId = "foo",
-                Subject = new IdentityServerUser("123") {
+                Subject = new IdentityServerUser("123")
+                {
                     IdentityProvider = IdentityServerConstants.LocalIdentityProvider
                 }.CreatePrincipal(),
-                Client = new Client 
+                Client = new Client
                 {
-                    IdentityProviderRestrictions = new List<string> 
+                    IdentityProviderRestrictions = new List<string>
                     {
                         IdentityServerConstants.LocalIdentityProvider
                     }
@@ -102,7 +102,7 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
                 Client = new Client
                 {
                     EnableLocalLogin = false,
-                    IdentityProviderRestrictions = new List<string> 
+                    IdentityProviderRestrictions = new List<string>
                     {
                         "some_idp"
                     }
@@ -121,7 +121,7 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
             {
                 ClientId = "foo",
                 Client = new Client(),
-                 AuthenticationContextReferenceClasses = new List<string>{
+                AuthenticationContextReferenceClasses = new List<string>{
                     "idp:" + IdentityServerConstants.LocalIdentityProvider
                 },
                 Subject = new IdentityServerUser("123")
@@ -162,7 +162,8 @@ namespace IdentityServer.UnitTests.ResponseHandling.AuthorizeInteractionResponse
             var request = new ValidatedAuthorizeRequest
             {
                 ClientId = "foo",
-                Client = new Client() {
+                Client = new Client()
+                {
                     UserSsoLifetime = 3600 // 1h
                 },
                 Subject = new IdentityServerUser("123")

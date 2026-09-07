@@ -48,7 +48,7 @@ namespace IdentityServer.UnitTests.Stores.Default
                 _stubHandleGenerationService,
                 TestLogger.Create<DefaultUserConsentStore>());
         }
-        
+
         [Fact]
         public async Task StoreAuthorizationCodeAsync_should_persist_grant()
         {

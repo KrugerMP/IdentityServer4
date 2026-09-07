@@ -90,7 +90,7 @@ namespace IdentityServer4.Validation
             {
                 OfflineAccess = offline
             };
-            
+
             return new ResourceValidationResult()
             {
                 Resources = resources,

@@ -16,8 +16,6 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
     public class Authorize_ClientValidation_IdToken
     {
-        private IdentityServerOptions _options = TestIdentityServerOptions.Create();
-
         [Fact]
         [Trait("Category", "AuthorizeRequest Client Validation - IdToken")]
         public async Task Mixed_IdToken_Request()
@@ -31,7 +29,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidScope);
         }

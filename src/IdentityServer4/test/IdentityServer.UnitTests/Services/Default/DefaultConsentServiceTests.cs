@@ -21,8 +21,6 @@ namespace IdentityServer.UnitTests.Services.Default
     public class DefaultConsentServiceTests
     {
         private DefaultConsentService _subject;
-        private MockProfileService _mockMockProfileService = new MockProfileService();
-
         private ClaimsPrincipal _user;
         private Client _client;
         private TestUserConsentStore _userConsentStore = new TestUserConsentStore();
@@ -70,7 +68,7 @@ namespace IdentityServer.UnitTests.Services.Default
         {
             _client.AllowRememberConsent = false;
 
-            await _subject.UpdateConsentAsync(_user, _client, new [] { new ParsedScopeValue("scope1"), new ParsedScopeValue("scope2") });
+            await _subject.UpdateConsentAsync(_user, _client, new[] { new ParsedScopeValue("scope1"), new ParsedScopeValue("scope2") });
 
             var consent = await _userConsentStore.GetUserConsentAsync(_user.GetSubjectId(), _client.ClientId);
             consent.Should().BeNull();
@@ -157,7 +155,7 @@ namespace IdentityServer.UnitTests.Services.Default
         {
             await _subject.UpdateConsentAsync(_user, _client, new[] { new ParsedScopeValue("scope1"), new ParsedScopeValue("scope2"), new ParsedScopeValue("scope3") });
 
-            var result = await _subject.RequiresConsentAsync(_user, _client, new [] { new ParsedScopeValue("scope2") });
+            var result = await _subject.RequiresConsentAsync(_user, _client, new[] { new ParsedScopeValue("scope2") });
 
             result.Should().BeFalse();
         }

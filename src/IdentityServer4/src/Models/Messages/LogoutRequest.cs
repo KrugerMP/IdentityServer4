@@ -77,7 +77,7 @@ namespace IdentityServer4.Models
         /// Gets or sets the subject identifier for the user at logout time.
         /// </summary>
         public string SubjectId { get; set; }
-        
+
         /// <summary>
         /// Gets or sets the session identifier for the user at logout time.
         /// </summary>

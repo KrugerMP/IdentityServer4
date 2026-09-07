@@ -22,7 +22,7 @@ namespace Microsoft.Extensions.DependencyInjection
         private readonly ILogger<TokenCleanupHost> _logger;
 
         private TimeSpan CleanupInterval => TimeSpan.FromSeconds(_options.TokenCleanupInterval);
-        
+
         private CancellationTokenSource _source;
 
         /// <summary>
@@ -53,7 +53,7 @@ namespace Microsoft.Extensions.DependencyInjection
 
                 Task.Factory.StartNew(() => StartInternalAsync(_source.Token));
             }
-            
+
             return Task.CompletedTask;
         }
 

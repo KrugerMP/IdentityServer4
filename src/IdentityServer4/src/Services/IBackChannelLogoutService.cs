@@ -19,5 +19,5 @@ namespace IdentityServer4.Services
         Task SendLogoutNotificationsAsync(LogoutNotificationContext context);
     }
 
-    
+
 }

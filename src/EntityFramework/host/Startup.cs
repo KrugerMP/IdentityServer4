@@ -42,8 +42,8 @@ namespace IdentityServerHost
                     options.EnableTokenCleanup = true;
                     options.TokenCleanupInterval = 5; // interval in seconds, short for testing
                 });
-                // this is something you will want in production to reduce load on and requests to the DB
-                //.AddConfigurationStoreCache();
+            // this is something you will want in production to reduce load on and requests to the DB
+            //.AddConfigurationStoreCache();
         }
 
         public void Configure(IApplicationBuilder app)

@@ -21,7 +21,7 @@ namespace IdentityServer4.Test
         /// The logger
         /// </summary>
         protected readonly ILogger Logger;
-        
+
         /// <summary>
         /// The users
         /// </summary>

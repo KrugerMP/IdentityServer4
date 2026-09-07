@@ -21,11 +21,6 @@ namespace IdentityServer.UnitTests.Validation
             }
         };
 
-        private Client clientWithNoRedirectUris = new Client
-        {
-            RequirePkce = true
-        };
-
         [Theory]
         [Trait("Category", Category)]
         [InlineData("http://127.0.0.1")] // This is in the clients redirect URIs

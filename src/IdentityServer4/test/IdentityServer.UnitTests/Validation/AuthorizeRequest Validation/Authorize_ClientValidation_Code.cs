@@ -15,8 +15,6 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 {
     public class Authorize_ClientValidation_Code
     {
-        private IdentityServerOptions _options = TestIdentityServerOptions.Create();
-
         [Fact]
         [Trait("Category", "AuthorizeRequest Client Validation - Code")]
         public async Task Code_Request_Unknown_Scope()
@@ -29,7 +27,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidScope);
         }
@@ -46,7 +44,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidRequest);
         }
@@ -64,7 +62,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.UnauthorizedClient);
         }
@@ -82,7 +80,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.UnauthorizedClient);
         }
@@ -99,7 +97,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.UnauthorizedClient);
         }
@@ -116,7 +114,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeTrue();
             result.Error.Should().Be(OidcConstants.AuthorizeErrors.InvalidScope);
         }

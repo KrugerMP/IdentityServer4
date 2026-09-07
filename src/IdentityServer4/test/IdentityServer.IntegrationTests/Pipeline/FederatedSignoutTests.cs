@@ -21,8 +21,6 @@ namespace IdentityServer.IntegrationTests.Pipeline
 {
     public class FederatedSignoutTests
     {
-        private const string Category = "Federated Signout";
-
         private IdentityServerPipeline _pipeline = new IdentityServerPipeline();
         private ClaimsPrincipal _user;
 

@@ -115,12 +115,12 @@ namespace IdentityServer.UnitTests.Endpoints.Authorize
         {
             var errorDescription = "some error description";
 
-             _stubInteractionGenerator.Response.Error = "error";
+            _stubInteractionGenerator.Response.Error = "error";
             _stubInteractionGenerator.Response.ErrorDescription = errorDescription;
 
-             var result = await _subject.ProcessAuthorizeRequestAsync(_params, _user, null);
+            var result = await _subject.ProcessAuthorizeRequestAsync(_params, _user, null);
 
-             result.Should().BeOfType<AuthorizeResult>();
+            result.Should().BeOfType<AuthorizeResult>();
             var authorizeResult = ((AuthorizeResult)result);
             authorizeResult.Response.IsError.Should().BeTrue();
             authorizeResult.Response.ErrorDescription.Should().Be(errorDescription);

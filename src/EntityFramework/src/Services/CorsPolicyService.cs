@@ -50,7 +50,7 @@ namespace IdentityServer4.EntityFramework.Services
             var query = from o in dbContext.ClientCorsOrigins
                         where o.Origin == origin
                         select o;
-            
+
             var isAllowed = await query.AnyAsync();
 
             _logger.LogDebug("Origin {origin} is allowed: {originAllowed}", origin, isAllowed);

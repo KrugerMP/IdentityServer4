@@ -3,6 +3,7 @@
 
 
 using System;
+using System.Text.Json;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -51,21 +52,17 @@ namespace IdentityServer.IntegrationTests.Clients
 
             // raw fields
             var fields = GetFields(response);
-            fields.Should().Contain("string_value", "some_string");
-            ((Int64)fields["int_value"]).Should().Be(42);
+            fields["string_value"].GetString().Should().Be("some_string");
+            fields["int_value"].GetInt64().Should().Be(42);
 
-            object temp;
-            fields.TryGetValue("identity_token", out temp).Should().BeFalse();
-            fields.TryGetValue("refresh_token", out temp).Should().BeFalse();
-            fields.TryGetValue("error", out temp).Should().BeFalse();
-            fields.TryGetValue("error_description", out temp).Should().BeFalse();
-            fields.TryGetValue("token_type", out temp).Should().BeTrue();
-            fields.TryGetValue("expires_in", out temp).Should().BeTrue();
+            fields.ContainsKey("identity_token").Should().BeFalse();
+            fields.ContainsKey("refresh_token").Should().BeFalse();
+            fields.ContainsKey("error").Should().BeFalse();
+            fields.ContainsKey("error_description").Should().BeFalse();
+            fields.ContainsKey("token_type").Should().BeTrue();
+            fields.ContainsKey("expires_in").Should().BeTrue();
 
-            var responseObject = fields["dto"] as JObject;
-            responseObject.Should().NotBeNull();
-
-            var responseDto = GetDto(responseObject);
+            var responseDto = GetDto(fields["dto"]);
             var dto = CustomResponseDto.Create;
 
             responseDto.string_value.Should().Be(dto.string_value);
@@ -80,7 +77,7 @@ namespace IdentityServer.IntegrationTests.Clients
             response.TokenType.Should().Be("Bearer");
             response.IdentityToken.Should().BeNull();
             response.RefreshToken.Should().BeNull();
-            
+
 
             // token content
             var payload = GetPayload(response);
@@ -116,21 +113,17 @@ namespace IdentityServer.IntegrationTests.Clients
 
             // raw fields
             var fields = GetFields(response);
-            fields.Should().Contain("string_value", "some_string");
-            ((Int64)fields["int_value"]).Should().Be(42);
+            fields["string_value"].GetString().Should().Be("some_string");
+            fields["int_value"].GetInt64().Should().Be(42);
 
-            object temp;
-            fields.TryGetValue("identity_token", out temp).Should().BeFalse();
-            fields.TryGetValue("refresh_token", out temp).Should().BeFalse();
-            fields.TryGetValue("error", out temp).Should().BeTrue();
-            fields.TryGetValue("error_description", out temp).Should().BeTrue();
-            fields.TryGetValue("token_type", out temp).Should().BeFalse();
-            fields.TryGetValue("expires_in", out temp).Should().BeFalse();
+            fields.ContainsKey("identity_token").Should().BeFalse();
+            fields.ContainsKey("refresh_token").Should().BeFalse();
+            fields.ContainsKey("error").Should().BeTrue();
+            fields.ContainsKey("error_description").Should().BeTrue();
+            fields.ContainsKey("token_type").Should().BeFalse();
+            fields.ContainsKey("expires_in").Should().BeFalse();
 
-            var responseObject = fields["dto"] as JObject;
-            responseObject.Should().NotBeNull();
-
-            var responseDto = GetDto(responseObject);
+            var responseDto = GetDto(fields["dto"]);
             var dto = CustomResponseDto.Create;
 
             responseDto.string_value.Should().Be(dto.string_value);
@@ -170,21 +163,17 @@ namespace IdentityServer.IntegrationTests.Clients
 
             // raw fields
             var fields = GetFields(response);
-            fields.Should().Contain("string_value", "some_string");
-            ((Int64)fields["int_value"]).Should().Be(42);
+            fields["string_value"].GetString().Should().Be("some_string");
+            fields["int_value"].GetInt64().Should().Be(42);
 
-            object temp;
-            fields.TryGetValue("identity_token", out temp).Should().BeFalse();
-            fields.TryGetValue("refresh_token", out temp).Should().BeFalse();
-            fields.TryGetValue("error", out temp).Should().BeFalse();
-            fields.TryGetValue("error_description", out temp).Should().BeFalse();
-            fields.TryGetValue("token_type", out temp).Should().BeTrue();
-            fields.TryGetValue("expires_in", out temp).Should().BeTrue();
+            fields.ContainsKey("identity_token").Should().BeFalse();
+            fields.ContainsKey("refresh_token").Should().BeFalse();
+            fields.ContainsKey("error").Should().BeFalse();
+            fields.ContainsKey("error_description").Should().BeFalse();
+            fields.ContainsKey("token_type").Should().BeTrue();
+            fields.ContainsKey("expires_in").Should().BeTrue();
 
-            var responseObject = fields["dto"] as JObject;
-            responseObject.Should().NotBeNull();
-
-            var responseDto = GetDto(responseObject);
+            var responseDto = GetDto(fields["dto"]);
             var dto = CustomResponseDto.Create;
 
             responseDto.string_value.Should().Be(dto.string_value);
@@ -241,21 +230,17 @@ namespace IdentityServer.IntegrationTests.Clients
 
             // raw fields
             var fields = GetFields(response);
-            fields.Should().Contain("string_value", "some_string");
-            ((Int64)fields["int_value"]).Should().Be(42);
+            fields["string_value"].GetString().Should().Be("some_string");
+            fields["int_value"].GetInt64().Should().Be(42);
 
-            object temp;
-            fields.TryGetValue("identity_token", out temp).Should().BeFalse();
-            fields.TryGetValue("refresh_token", out temp).Should().BeFalse();
-            fields.TryGetValue("error", out temp).Should().BeTrue();
-            fields.TryGetValue("error_description", out temp).Should().BeTrue();
-            fields.TryGetValue("token_type", out temp).Should().BeFalse();
-            fields.TryGetValue("expires_in", out temp).Should().BeFalse();
+            fields.ContainsKey("identity_token").Should().BeFalse();
+            fields.ContainsKey("refresh_token").Should().BeFalse();
+            fields.ContainsKey("error").Should().BeTrue();
+            fields.ContainsKey("error_description").Should().BeTrue();
+            fields.ContainsKey("token_type").Should().BeFalse();
+            fields.ContainsKey("expires_in").Should().BeFalse();
 
-            var responseObject = fields["dto"] as JObject;
-            responseObject.Should().NotBeNull();
-
-            var responseDto = GetDto(responseObject);
+            var responseDto = GetDto(fields["dto"]);
             var dto = CustomResponseDto.Create;
 
             responseDto.string_value.Should().Be(dto.string_value);
@@ -274,14 +259,19 @@ namespace IdentityServer.IntegrationTests.Clients
             response.RefreshToken.Should().BeNull();
         }
 
-        private CustomResponseDto GetDto(JObject responseObject)
+        private CustomResponseDto GetDto(JsonElement responseObject)
         {
             return responseObject.ToObject<CustomResponseDto>();
         }
 
-        private Dictionary<string, object> GetFields(TokenResponse response)
+        private Dictionary<string, JsonElement> GetFields(TokenResponse response)
         {
-            return response.Json.ToObject<Dictionary<string, object>>();
+            var dict = new Dictionary<string, JsonElement>();
+            foreach (var prop in response.Json.Value.EnumerateObject())
+            {
+                dict[prop.Name] = prop.Value;
+            }
+            return dict;
         }
 
         private Dictionary<string, object> GetPayload(TokenResponse response)

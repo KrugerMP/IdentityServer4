@@ -83,7 +83,7 @@ namespace IdentityServer4.Services
                     var sid = await _userSession.GetSessionIdAsync();
                     var msg = new Message<LogoutMessage>(new LogoutMessage
                     {
-                        SubjectId = user?.GetSubjectId(),
+                        SubjectId = user.GetSubjectId(),
                         SessionId = sid,
                         ClientIds = clientIds
                     }, _clock.UtcNow.UtcDateTime);
@@ -98,7 +98,7 @@ namespace IdentityServer4.Services
         public async Task<ErrorMessage> GetErrorContextAsync(string errorId)
         {
             if (errorId != null)
-            { 
+            {
                 var result = await _errorMessageStore.ReadAsync(errorId);
                 var data = result?.Data;
                 if (data != null)
@@ -136,7 +136,7 @@ namespace IdentityServer4.Services
 
         public Task DenyAuthorizationAsync(AuthorizationRequest request, AuthorizationError error, string errorDescription = null)
         {
-            var response = new ConsentResponse 
+            var response = new ConsentResponse
             {
                 Error = error,
                 ErrorDescription = errorDescription

@@ -16,9 +16,6 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
     public class Authorize_ClientValidation_Valid
     {
         private const string Category = "AuthorizeRequest Client Validation - Valid";
-
-        private IdentityServerOptions _options = TestIdentityServerOptions.Create();
-
         [Fact]
         [Trait("Category", Category)]
         public async Task Valid_OpenId_Code_Request()
@@ -31,7 +28,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeFalse();
         }
 
@@ -47,7 +44,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeFalse();
         }
 
@@ -63,7 +60,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeFalse();
         }
 
@@ -79,7 +76,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeFalse();
         }
 
@@ -181,7 +178,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeFalse();
         }
 
@@ -198,7 +195,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeFalse();
         }
 
@@ -214,7 +211,7 @@ namespace IdentityServer.UnitTests.Validation.AuthorizeRequest_Validation
 
             var validator = Factory.CreateAuthorizeRequestValidator();
             var result = await validator.ValidateAsync(parameters);
-            
+
             result.IsError.Should().BeFalse();
         }
 

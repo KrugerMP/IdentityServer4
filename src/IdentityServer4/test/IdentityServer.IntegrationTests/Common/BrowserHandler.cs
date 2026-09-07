@@ -33,7 +33,7 @@ namespace IdentityServer.IntegrationTests.Common
 
             int redirectCount = 0;
 
-            while (AllowAutoRedirect && 
+            while (AllowAutoRedirect &&
                 (300 <= (int)response.StatusCode && (int)response.StatusCode < 400) &&
                 redirectCount < StopRedirectingAfter)
             {
@@ -65,7 +65,7 @@ namespace IdentityServer.IntegrationTests.Common
 
         internal void RemoveCookie(string uri, string name)
         {
-            var cookie = _cookieContainer.GetCookies(new Uri(uri)).Cast<Cookie>().Where(x=>x.Name == name).FirstOrDefault();
+            var cookie = _cookieContainer.GetCookies(new Uri(uri)).Cast<Cookie>().Where(x => x.Name == name).FirstOrDefault();
             if (cookie != null)
             {
                 cookie.Expired = true;
